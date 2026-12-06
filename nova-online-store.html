@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NOVA — thoughtfully selected everyday essentials.">
+<title>NOVA — Modern Essentials</title>
+<style>
+:root{--ink:#171717;--muted:#777;--paper:#faf9f6;--line:#e9e7e2;--accent:#b68b5b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:#171717;color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:1.8px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#faf9f6;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.logo{font-size:27px;font-weight:800;letter-spacing:5px}.nav{display:flex;gap:30px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.nav a:hover{color:var(--accent)}
+.cart-button{border:1px solid var(--ink);background:transparent;padding:11px 16px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;background:#e9e5de}
+.hero-copy{padding:100px 10% 80px 13%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(46px,6vw,78px);line-height:.98;letter-spacing:-3px;margin:22px 0 20px;font-weight:600}
+.hero p{color:#555;line-height:1.8;max-width:390px;font-size:14px}
+.primary{background:var(--ink);color:white;border:0;padding:16px 25px;margin-top:22px;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
+.primary:hover{background:var(--accent)}
+.hero-image{min-height:500px;background:linear-gradient(135deg,#c5b7a6,#e7ded1);background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85');background-position:center;background-size:cover}
+.section{padding:85px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+h2{font-size:34px;font-weight:500;letter-spacing:-1px;margin:10px 0}
+.sub{color:var(--muted);font-size:13px;line-height:1.7}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product-image{height:340px;background:#e9e5de;background-size:cover;background-position:center;position:relative}
+.product:nth-child(1) .product-image{background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85')}
+.product:nth-child(2) .product-image{background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85')}
+.product:nth-child(3) .product-image{background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85')}
+.product-info{display:flex;justify-content:space-between;gap:12px;padding:17px 0 10px}.product-name{font-size:14px}.price{font-size:13px;font-weight:600}
+.product small{color:var(--muted);font-size:11px}
+.add{width:100%;padding:13px;border:1px solid var(--ink);background:transparent;text-transform:uppercase;letter-spacing:1.3px;font-size:10px;margin-top:12px}
+.add:hover{background:var(--ink);color:white}
+.story{background:#efede8;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.story-image{min-height:360px;background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85') center/cover}
+.story-copy{padding:65px 12%}
+footer{background:#171717;color:white;padding:55px 7%;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{color:#aaa;font-size:12px;line-height:1.8;max-width:300px}.footer-title{font-size:12px;letter-spacing:2px}
+.cart-panel{position:fixed;right:0;top:0;height:100vh;width:min(390px,100%);background:white;z-index:10;box-shadow:-10px 0 35px #0002;padding:25px;transform:translateX(110%);transition:.25s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}.cart-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.close{border:0;background:none;font-size:25px}.cart-items{flex:1;overflow:auto}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;color:#888;text-decoration:underline;font-size:11px}
+.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;font-weight:700}.checkout{width:100%;padding:16px;background:#171717;color:white;border:0;margin-top:15px;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.notice{font-size:11px;color:#777;line-height:1.6;margin-top:12px}
+@media(max-width:760px){header{padding:0 5%;height:68px}.nav{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:65px 8%}.hero-image{min-height:330px}.section{padding:60px 6%}.products{grid-template-columns:1fr 1fr;gap:16px}.product-image{height:240px}.story{grid-template-columns:1fr}.story-image{min-height:280px}.story-copy{padding:50px 8%}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.product-image{height:340px}.section-head{align-items:start;flex-direction:column;gap:8px}h1{font-size:54px}}
+</style>
+</head>
+<body>
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER $75</div>
+<header>
+  <a class="logo" href="#">NOVA</a>
+  <nav class="nav"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+  <button class="cart-button" onclick="toggleCart()">Bag (<span id="cart-count">0</span>)</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">The everyday collection</span>
+    <h1>Less, but<br>better.</h1>
+    <p>Thoughtfully selected essentials made for wherever the day takes you. Discover your new everyday favorites.</p>
+    <a class="primary" href="#shop">Explore the collection</a>
+  </div>
+  <div class="hero-image" role="img" aria-label="Modern boutique interior"></div>
+</section>
+<section class="section" id="shop">
+  <div class="section-head"><div><span class="eyebrow">Curated for you</span><h2>Featured products</h2><p class="sub">A few good things to get you started.</p></div><span class="eyebrow">Collection 01 / 03</span></div>
+  <div class="products">
+    <article class="product"><div class="product-image" role="img" aria-label="Minimal wristwatch"></div><div class="product-info"><span class="product-name">Classic Everyday Watch</span><span class="price">$48.00</span></div><small>Accessories · Timeless design</small><button class="add" onclick="addToCart('Classic Everyday Watch',48)">Add to bag</button></article>
+    <article class="product"><div class="product-image" role="img" aria-label="Contemporary fashion outfit"></div><div class="product-info"><span class="product-name">Essential Streetwear</span><span class="price">$38.00</span></div><small>Apparel · Everyday comfort</small><button class="add" onclick="addToCart('Essential Streetwear',38)">Add to bag</button></article>
+    <article class="product"><div class="product-image" role="img" aria-label="Modern sneaker"></div><div class="product-info"><span class="product-name">Everyday Runner</span><span class="price">$65.00</span></div><small>Footwear · Made to move</small><button class="add" onclick="addToCart('Everyday Runner',65)">Add to bag</button></article>
+  </div>
+</section>
+<section class="story" id="story"><div class="story-image" role="img" aria-label="Curated fashion collection"></div><div class="story-copy"><span class="eyebrow">A little about us</span><h2>Made for real life.</h2><p class="sub">At NOVA, we believe great style starts with the essentials. We're building a collection of useful, considered pieces that make every day feel a little more special.</p><a class="primary" href="#shop">Find your favorite</a></div></section>
+</main>
+<footer id="contact"><div><div class="logo">NOVA</div><p>Modern essentials. Thoughtful choices. Your next favorite thing starts here.</p></div><div><div class="footer-title">GET IN TOUCH</div><p>Questions? Email us at<br>hello@yourstore.com<br><br>© 2026 NOVA. Demo store.</p></div><div><div class="footer-title">FOLLOW ALONG</div><p>Instagram · TikTok · Pinterest</p></div></footer>
+<aside class="cart-panel" id="cart"><div class="cart-top"><strong>YOUR BAG</strong><button class="close" onclick="toggleCart()" aria-label="Close cart">×</button></div><div class="cart-items" id="cart-items"><p class="sub">Your bag is empty.</p></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><span id="total">$0.00</span></div><button class="checkout" onclick="checkout()">Continue to checkout</button><p class="notice">Demo checkout: this starter store does not collect payments yet. Connect a payment provider before accepting real orders.</p></div></aside>
+<script>
+const bag=[];
+function toggleCart(){document.getElementById('cart').classList.toggle('open')}
+function addToCart(name,price){bag.push({name,price});renderCart();document.getElementById('cart').classList.add('open')}
+function removeItem(i){bag.splice(i,1);renderCart()}
+function renderCart(){
+ document.getElementById('cart-count').textContent=bag.length;
+ document.getElementById('total').textContent='$'+bag.reduce((s,x)=>s+x.price,0).toFixed(2);
+ const area=document.getElementById('cart-items');
+ area.innerHTML=bag.length?bag.map((x,i)=>`<div class="cart-row"><span>${x.name}<br><small>$${x.price.toFixed(2)}</small></span><button onclick="removeItem(${i})">Remove</button></div>`).join(''):'<p class="sub">Your bag is empty.</p>';
+}
+function checkout(){alert('This is a demo checkout. To accept real payments, connect a payment provider such as Stripe or PayPal. They may charge transaction fees.')}
+</script>
+</body>
+</html>
